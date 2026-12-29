@@ -84,6 +84,16 @@ function refreshAmount(form) {
 
 function bindMembershipForm() {
   const form = qs("#new_membership, .edit_membership");
+  const monthFrom = byid("membership_create_installments_from");
+  const monthTo = byid("membership_create_installments_to");
+  const warning = form.qs(".installment-month-warning");
+  function checkMonthRange() {
+    warning.classList.toggle("hidden", monthFrom.selectedIndex <= monthTo.selectedIndex);
+  }
+  monthFrom.addEventListener("change", checkMonthRange);
+  monthTo.addEventListener("change", checkMonthRange);
+  checkMonthRange();
+
   const cal = form.qs(".schedules_calendar");
   Rails.delegate(cal, "input.schedule", "change", (e) => {
     refreshAmount(form);

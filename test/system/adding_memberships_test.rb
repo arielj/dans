@@ -1,6 +1,22 @@
 require "application_system_test_case"
 
 class AddingMembershipsTest < ApplicationSystemTestCase
+  test 'warns when the installment month range is reversed' do
+    sign_in admins(:operator)
+    visit edit_person_path(FactoryBot.create(:student))
+    click_link 'Cuotas'
+    click_on 'Agregar paquete'
+
+    within '#new_membership' do
+      find('#membership_create_installments_from option[value="december"]').select_option
+      find('#membership_create_installments_to option[value="january"]').select_option
+      assert_text 'El mes de inicio es posterior al mes de fin.'
+
+      find('#membership_create_installments_from option[value="january"]').select_option
+      assert_no_text 'El mes de inicio es posterior al mes de fin.'
+    end
+  end
+
   test 'can calculate price with and without discount' do
     sign_in admins(:operator)
 
