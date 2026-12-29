@@ -68,6 +68,8 @@
     => f.select :create_installments_from, Installment.months_for_select, class: 'form-select'
     => f.label :create_installments_to
     => f.select :create_installments_to, Installment.months_for_select, class: 'form-select'
+    .installment-month-warning.hidden.bg-warning role="alert"
+      | El mes de inicio es posterior al mes de fin. No se generarán cuotas para este período.
   
   - if membership.persisted?
     .form-group.bg-warning
